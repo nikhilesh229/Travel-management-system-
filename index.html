@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurelia Grand | Luxury Hotel Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="#" class="brand">
+            <div class="brand-icon">A</div>
+            <div>
+                <h2>AURELIA</h2>
+                <span>GRAND</span>
+            </div>
+        </a>
+
+        <nav>
+            <a href="#rooms">Rooms</a>
+            <a href="#experiences">Experiences</a>
+            <a href="#policies">Policies</a>
+            <a href="#booking" class="reserve-link">Reserve</a>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-grid">
+
+        <!-- LEFT HERO -->
+        <section class="hero">
+            <div class="hero-decoration"></div>
+
+            <div class="hero-content">
+                <p class="eyebrow">A NEW STANDARD OF LUXURY</p>
+
+                <h1>
+                    A quieter way<br>
+                    to book a<br>
+                    remarkable stay
+                </h1>
+
+                <div class="gold-line">──── ✦</div>
+
+                <p class="hero-description">
+                    Explore rooms, compare details, and
+                    reserve directly with confidence.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#rooms" class="gold-button">View rooms</a>
+                    <a href="#booking" class="outline-button">Reserve now</a>
+                </div>
+            </div>
+
+            <div class="hero-bottom-mark">A</div>
+        </section>
+
+        <!-- RIGHT CONTENT -->
+        <section class="right-content">
+
+            <!-- AVAILABILITY AND ROOM -->
+            <div class="top-grid">
+
+                <div class="availability panel" id="booking">
+                    <h3>Check availability</h3>
+
+                    <form id="availabilityForm">
+                        <div class="date-grid">
+                            <div>
+                                <label>Check-in</label>
+                                <input type="date" id="checkin" required>
+                            </div>
+
+                            <div>
+                                <label>Check-out</label>
+                                <input type="date" id="checkout" required>
+                            </div>
+                        </div>
+
+                        <label class="guest-label">Guests</label>
+                        <select id="guests">
+                            <option value="1">1 guest</option>
+                            <option value="2" selected>2 guests</option>
+                            <option value="3">3 guests</option>
+                            <option value="4">4 guests</option>
+                        </select>
+
+                        <button class="gold-button full" type="submit">
+                            Check availability
+                        </button>
+                    </form>
+
+                    <p id="availabilityMessage" class="message"></p>
+                </div>
+
+                <div class="room-card" id="rooms">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800" alt="Luxury hotel suite">
+                    </div>
+
+                    <div class="room-details">
+                        <h2>Garden Suite</h2>
+                        <p class="room-meta">▣ 42 sqm &nbsp; ♙ 2 guests</p>
+
+                        <div class="room-divider"></div>
+
+                        <span>From</span>
+                        <h3>₹18,900 <small>/ night</small></h3>
+
+                        <button class="gold-button full" onclick="openReservation()">
+                            Reserve now
+                        </button>
+
+                        <a href="#experiences" class="details-link">
+                            View room details →
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STAY SUMMARY AND FEATURES -->
+            <div class="middle-grid">
+
+                <div class="panel stay-card">
+                    <h3>Your stay, at a glance</h3>
+
+                    <div class="stay-row">
+                        <span>Check-in</span>
+                        <strong id="summaryCheckin">Select date</strong>
+                    </div>
+
+                    <div class="stay-row">
+                        <span>Check-out</span>
+                        <strong id="summaryCheckout">Select date</strong>
+                    </div>
+
+                    <div class="stay-row">
+                        <span>Guests</span>
+                        <strong id="summaryGuests">2 guests</strong>
+                    </div>
+
+                    <div class="stay-divider"></div>
+
+                    <div class="stay-row">
+                        <span>Room</span>
+                        <strong>Garden Suite</strong>
+                    </div>
+
+                    <div class="stay-row">
+                        <span>Nights</span>
+                        <strong id="summaryNights">—</strong>
+                    </div>
+
+                    <div class="stay-divider"></div>
+
+                    <div class="total-row">
+                        <span>Total</span>
+                        <strong id="summaryTotal">₹18,900</strong>
+                    </div>
+
+                    <div class="direct-rate">♢ Direct booking rate</div>
+                </div>
+
+                <div class="panel feature-card" id="policies">
+                    <div class="feature-icon">♧</div>
+                    <h3>Cancellation policy</h3>
+                    <p><strong>Flexible cancellation</strong></p>
+                    <p>Cancel up to 24 hours before arrival for a full refund.</p>
+                </div>
+
+                <div class="panel feature-card" id="experiences">
+                    <div class="feature-icon">✧</div>
+                    <h3>Amenities & experiences</h3>
+                    <ul>
+                        <li>✓ Daily breakfast</li>
+                        <li>✓ Welcome amenity</li>
+                        <li>✓ Wellness access</li>
+                        <li>✓ High-speed Wi-Fi</li>
+                    </ul>
+                    <a href="#experiences">Explore experiences →</a>
+                </div>
+
+                <div class="panel feature-card">
+                    <div class="feature-icon">♧</div>
+                    <h3>Concierge requests</h3>
+                    <p>Let us know your preferences. Our concierge will take care of the rest.</p>
+                    <a href="#contact">Make a request →</a>
+                </div>
+
+                <div class="panel feature-card">
+                    <div class="feature-icon">◎</div>
+                    <h3>Location</h3>
+                    <p>Nestled in the heart of the city, moments from culture, cuisine, and quiet corners.</p>
+                    <a href="#location">Explore the area →</a>
+                </div>
+
+            </div>
+
+            <!-- BENEFITS -->
+            <div class="benefits">
+                <div class="benefit">
+                    <span>♢</span>
+                    <div>
+                        <h4>Direct booking rate</h4>
+                        <p>Best rate when you book directly with Aurelia Grand.</p>
+                    </div>
+                </div>
+
+                <div class="benefit">
+                    <span>♧</span>
+                    <div>
+                        <h4>Flexible policy</h4>
+                        <p>Plans change. We make it simple and stress-free.</p>
+                    </div>
+                </div>
+
+                <div class="benefit">
+                    <span>♙</span>
+                    <div>
+                        <h4>Secure reservation</h4>
+                        <p>Your details are protected with industry-standard security.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- RESERVATION DETAILS -->
+    <section class="reservations" id="myReservations">
+        <div class="section-title">
+            <span class="eyebrow">YOUR JOURNEY</span>
+            <h2>My Reservations</h2>
+        </div>
+        <div id="reservationList">
+            <p class="empty">Your reservations will appear here.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <h2>A stay worth remembering.</h2>
+        <p>Experience thoughtful hospitality at Aurelia Grand.</p>
+        <a href="mailto:concierge@aureliagrand.example">Contact Concierge ↗</a>
+    </section>
+
+    <footer id="location">
+        <div class="brand footer-brand">
+            <div class="brand-icon">A</div>
+            <div><h2>AURELIA</h2><span>GRAND</span></div>
+        </div>
+        <p>© 2026 Aurelia Grand. A quieter kind of luxury.</p>
+        <a href="#">Back to top ↑</a>
+    </footer>
+
+</div>
+
+<!-- RESERVATION MODAL -->
+<div class="modal" id="reservationModal">
+    <div class="modal-box">
+        <button class="close" onclick="closeReservation()">×</button>
+
+        <p class="eyebrow">AURELIA GRAND</p>
+        <h2>Reserve your <span>stay</span></h2>
+        <p class="modal-subtitle">Complete your details to create a reservation.</p>
+
+        <form id="reservationForm">
+            <label>Full name</label>
+            <input type="text" id="fullName" placeholder="Your name" required>
+
+            <label>Email address</label>
+            <input type="email" id="email" placeholder="Your email" required>
+
+            <label>Check-in</label>
+            <input type="date" id="modalCheckin" required>
+
+            <label>Check-out</label>
+            <input type="date" id="modalCheckout" required>
+
+            <label>Guests</label>
+            <select id="modalGuests">
+                <option value="1">1 guest</option>
+                <option value="2">2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+            </select>
+
+            <div class="modal-total">
+                <span>Estimated total</span>
+                <strong id="modalTotal">₹18,900</strong>
+            </div>
+
+            <button class="gold-button full" type="submit">
+                Confirm reservation
+            </button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
